@@ -1,0 +1,514 @@
+{
+  "welcome": {
+    "hero": {
+      "title": "Your AI-Powered",
+      "titleHighlight": "Medical Assistant",
+      "subtitle": "Get trusted health information, understand medications, and analyze lab results with our intelligent medical AI - designed for patients, students, and healthcare professionals.",
+      "getStarted": "Get Started"
+    },
+    "trust": {
+      "privacy": "Privacy Protected",
+      "care": "Built with Care"
+    },
+    "disclaimer": "MAISYS provides health information for educational purposes only. It does not replace professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider."
+  },
+  "common": {
+    "back": "Back",
+    "loading": "Loading...",
+    "success": "Success",
+    "error": "Error",
+    "and": "and",
+    "or": "OR",
+    "allRightsReserved": "All rights reserved."
+  },
+  "settings": {
+    "title": "Settings",
+    "language": {
+      "title": "Language",
+      "en": "English",
+      "ar": "Arabic"
+    },
+    "theme": {
+      "title": "Theme",
+      "light": "☀️ Light Mode",
+      "dark": "🌙 Dark Mode"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "push": "Push Notifications",
+      "pushDesc": "Receive notifications about important updates",
+      "email": "Email Updates",
+      "emailDesc": "Get email updates about new features"
+    },
+    "accessibility": {
+      "title": "Accessibility",
+      "highContrast": "High Contrast Mode",
+      "highContrastDesc": "Increase contrast for better visibility",
+      "largeText": "Large Text",
+      "largeTextDesc": "Increase text size throughout the app",
+      "reduceMotion": "Reduce Motion",
+      "reduceMotionDesc": "Minimize animations and transitions"
+    },
+    "about": {
+      "title": "About MAISYS",
+      "version": "Version 1.0.0",
+      "tagline": "Medical AI System for Trusted Health Guidance",
+      "disclaimer": "Educational medical assistance – not a doctor"
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "chat": "Chat",
+    "settings": "Settings",
+    "navigator": "Navigator",
+    "profile": "Profile",
+    "logout": "Logout"
+  },
+  "dashboard": {
+    "hero": {
+      "title": "Your Medical",
+      "titleHighlight": "AI Assistant",
+      "subtitle": "Get trusted health information powered by verified medical sources",
+      "greeting": "Hello, how can MAISYS help you today?"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "tools": "Medical Tools",
+      "activity": "Activity"
+    },
+    "quickActions": "Quick Actions",
+    "recentActivity": "Recent Activity",
+    "activityHistory": "Your Activity History",
+    "tools": {
+      "chatbot": {
+        "title": "Medical Chatbot",
+        "desc": "Ask health-related questions with verified medical sources"
+      },
+      "drugChecker": {
+        "title": "Drug Interaction Checker",
+        "desc": "Check medication safety before use"
+      },
+      "labExplainer": {
+        "title": "Lab Test Explainer",
+        "desc": "Understand lab results clearly"
+      },
+      "symptomChecker": {
+        "title": "Symptom Checker",
+        "desc": "Multi-step questionnaire for guidance"
+      },
+      "researchAssistant": {
+        "title": "Research Paper Assistant",
+        "desc": "Analyze and chat with research papers"
+      },
+      "fileUpload": {
+        "title": "Upload Medical File",
+        "desc": "PDFs and images supported"
+      },
+      "accessBtn": "Access",
+      "resumeBtn": "Resume"
+    }
+  },
+  "chat": {
+    "title": "Medical Assistant",
+    "placeholder": "Type or speak your message...",
+    "send": "Send",
+    "botStatus": "AI Chatbot",
+    "verifiedSources": "Verified Medical Sources",
+    "voiceRecording": "Listening...",
+    "emptyState": {
+      "title": "Start a new medical conversation",
+      "subtitle": "Ask questions about health topics, medications, symptoms, or medical research. I'll provide information from verified medical sources.",
+      "disclaimerTitle": "Important:",
+      "disclaimerText": "This system provides medical education only and does not diagnose, treat, or handle emergencies. Always consult a healthcare professional for medical advice.",
+      "suggestedPrompts": "SUGGESTED PROMPTS"
+    },
+    "actions": {
+      "clear": "Clear chat",
+      "export": "Export chat",
+      "viewSources": "View sources"
+    },
+    "onboarding": {
+      "title": "Welcome to MAISYS Assistant",
+      "description": "I am MAISYS, your dedicated medical AI assistant. I'm here to answer your health-related questions, explain medical reports, and help you understand your symptoms using verified medical sources. How can I help you today?",
+      "getStarted": "Get Started"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome Back",
+      "subtitle": "Sign in to continue your health journey",
+      "emailLabel": "Email Address",
+      "passwordLabel": "Password",
+      "forgotPassword": "Forgot Password?",
+      "submit": "Sign In",
+      "noAccount": "Don't have an account?",
+      "signUp": "Sign Up",
+      "loginSuccess": "Login successful!"
+    },
+    "signup": {
+      "title": "Create Account",
+      "subtitle": "Join MAISYS for personalized health AI",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email Address",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "submit": "Sign Up",
+      "hasAccount": "Already have an account?",
+      "haveAccount": "Already have an account?",
+      "login": "Login",
+      "agreeTo": "I agree to the",
+      "terms": "Terms of Service",
+      "privacy": "Privacy Policy",
+      "rememberMe": "Remember me",
+      "googleLogin": "Continue with Google",
+      "passwordsMismatch": "Passwords do not match",
+      "passwordRequirementsError": "Password does not meet requirements"
+    },
+    "verification": {
+      "title": "Verify Email",
+      "subtitle": "Enter the code sent to your email",
+      "resend": "Resend Code",
+      "verify": "Verify"
+    },
+    "forgot": {
+      "title": "Forgot Password",
+      "subtitle": "Enter your email to reset password",
+      "submit": "Send Reset Link",
+      "back": "Back to Login"
+    },
+    "forgotPassword": {
+      "title": "Reset Your Password",
+      "subtitle": "We'll send a verification code to your email",
+      "submit": "SEND CODE",
+      "codeSent": "Code Sent!",
+      "success": "Verification code sent to your email!",
+      "backToLogin": "Back to Login"
+    }
+  },
+  "profile": {
+    "title": "My Profile",
+    "subtitle": "Manage your personal information and medical history",
+    "changePhoto": "Change Photo",
+    "memberSince": "Member since",
+    "totalChats": "Total Chats",
+    "messages": "Messages",
+    "lastActive": "Last Active",
+    "personalInfo": "Personal Information",
+    "edit": "Edit",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "dob": "Date of Birth",
+    "gender": {
+      "label": "Gender",
+      "select": "Select Gender",
+      "male": "Male",
+      "female": "Female",
+      "other": "Other",
+      "preferNotToSay": "Prefer not to say"
+    },
+    "medicalInfo": "Medical Information",
+    "bloodType": {
+      "label": "Blood Type",
+      "select": "Select Blood Type"
+    },
+    "heightWeight": "Height (cm) / Weight (kg)",
+    "allergies": "Allergies",
+    "allergiesPlaceholder": "List any known allergies...",
+    "chronicConditions": "Chronic Conditions",
+    "chronicConditionsPlaceholder": "e.g. Diabetes, Hypertension...",
+    "cancel": "Cancel",
+    "save": "Save Changes",
+    "security": "Security",
+    "changePassword": "Change Password",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm Password",
+    "updatePassword": "Update Password",
+    "dangerZone": "Danger Zone",
+    "deleteAccount": "Delete Account",
+    "deleteWarning": "Once you delete your account, there is no going back. Please be certain.",
+    "2faHint": "For your security, enable two-factor authentication in Settings.",
+    "deletePhoto": "Delete Photo",
+    "photoDeleteSuccess": "Profile photo deleted successfully!",
+    "photoDeleteConfirm": "Are you sure you want to delete your profile photo?",
+    "photoError": {
+      "invalidType": "Please select a valid image (JPG, PNG, or WebP)",
+      "tooLarge": "Image must be less than 5MB",
+      "uploadFailed": "Failed to upload photo. Please try again.",
+      "deleteFailed": "Failed to delete photo. Please try again."
+    }
+  },
+  "footer": {
+    "sections": {
+      "features": {
+        "title": "FEATURES",
+        "chatbot": "Medical Chatbot",
+        "drugInteractions": "Drug Interactions",
+        "labTests": "Lab Test Explainer",
+        "research": "Research Assistant"
+      },
+      "legal": {
+        "title": "LEGAL",
+        "disclaimer": "Medical Disclaimer",
+        "privacy": "Privacy Policy",
+        "terms": "Terms of Service",
+        "limitations": "AI Limitations"
+      },
+      "contact": {
+        "title": "CONTACT",
+        "email": "support@maisys.health",
+        "dataSources": "Data Sources",
+        "version": "v1.0.0"
+      }
+    },
+    "slogan": "Medical AI System for Trusted Health Guidance",
+    "disclaimer": "MAISYS provides medical information for educational purposes only. It does not diagnose, treat, or replace professional medical advice. Always consult a healthcare provider for medical decisions.",
+    "links": "Quick Links",
+    "contact": "Contact Us",
+    "legal": "Legal"
+  },
+  "symptomChecker": {
+    "title": "Symptom Checker",
+    "step1": {
+      "question": "What is your primary symptom?",
+      "options": {
+        "headache": "Headache",
+        "chestPain": "Chest pain",
+        "fever": "Fever",
+        "fatigue": "Fatigue",
+        "cough": "Cough",
+        "other": "Other"
+      }
+    },
+    "step2": {
+      "question": "How long have you had this symptom?",
+      "options": {
+        "less24h": "Less than 24 hours",
+        "1to3d": "1-3 days",
+        "4to7d": "4-7 days",
+        "moreWeek": "More than a week"
+      }
+    },
+    "step3": {
+      "question": "On a scale of 1-10, how severe is your symptom?",
+      "mild": "1 (Mild)",
+      "severe": "10 (Severe)"
+    },
+    "results": {
+      "title": "Analysis Results",
+      "causes": "Possible Causes (Educational)",
+      "warnings": "Warning Signs to Watch For",
+      "nextSteps": "Recommended Next Steps",
+      "restart": "Start New Assessment"
+    },
+    "analyzing": "Running AI Analysis...",
+    "next": "Next",
+    "back": "Back",
+    "questionLabel": "Question {{current}} of {{total}}"
+  },
+  "researchAssistant": {
+    "title": "Research Assistant",
+    "sidebar": {
+      "recent": "Recent Sessions",
+      "newAnalysis": "New Analysis",
+      "untitled": "Untitled Session",
+      "startFresh": "Start fresh"
+    },
+    "tabs": {
+      "chat": "Chat",
+      "summarization": "Summarization",
+      "translation": "Translation",
+      "ocr": "OCR",
+      "qa": "Q&A Generation"
+    },
+    "chat": {
+      "placeholder": "Ask anything about this research...",
+      "introGeneral": "New research session started. How can I help?",
+      "introPaper": "I created a new session for \"{{title}}\". Ask questions about it.",
+      "error": "Failed to connect to chat server."
+    },
+    "backHome": "Back to Home",
+    "comingSoon": "Feature Coming Soon"
+  },
+  "drugChecker": {
+    "title": "Drug Interaction Checker",
+    "search": "Search Medications",
+    "placeholder": "Type medicine name...",
+    "added": "Added Medications",
+    "checkBtn": "Check Interactions",
+    "clearBtn": "Clear All",
+    "noInteractions": "No known interactions found between these medications.",
+    "warning": "Potential Interaction Detected",
+    "disclaimer": "This tool is for information only. Always consult your pharmacist or doctor."
+  },
+  "labExplainer": {
+    "title": "Lab Test Explainer",
+    "upload": "Upload Report (PDF/Image)",
+    "pdfUpload": "Upload PDF",
+    "pdfDesc": "Upload a PDF lab report",
+    "imageUpload": "Upload Image",
+    "imageDesc": "Upload a photo of your results",
+    "cameraScan": "Camera Scan",
+    "cameraDesc": "Scan your lab report directly",
+    "privacyTitle": "Privacy Protected",
+    "privacyDesc": "Your data is processed securely and never stored permanently. Lab results are analyzed locally for your privacy.",
+    "manual": "Enter Manually",
+    "testName": "Test Name",
+    "value": "Result Value",
+    "unit": "Unit",
+    "explainBtn": "Explain Result",
+    "findings": "Key Findings",
+    "explanation": "Simple Explanation",
+    "status": {
+      "normal": "Normal",
+      "low": "Low",
+      "high": "High"
+    }
+  },
+  "chatHub": {
+    "title": "Medical Assistant",
+    "subtitle": "Your history of medical consultations",
+    "newChat": "New Chat",
+    "searchPlaceholder": "Search conversations...",
+    "filter": "Filter",
+    "filterAll": "All Chats",
+    "filterRecent": "Recent Only",
+    "recentSection": "RECENT CHATS",
+    "olderSection": "OLDER CHATS",
+    "noChats": "No conversations found",
+    "startNew": "Start a new chat",
+    "loading": "Loading conversations...",
+    "rename": "Rename",
+    "delete": "Delete"
+  },
+  "legal": {
+    "pageTitle": "Terms, Policies & Disclaimers",
+    "disclaimer": {
+      "title": "Medical Disclaimer",
+      "p1": "MAISYS is an AI-powered medical information system designed for educational purposes only. It is not intended to provide medical diagnosis, treatment recommendations, or replace professional medical advice.",
+      "p2": "Always consult qualified healthcare professionals for medical decisions",
+      "p3": "Do not use MAISYS for medical emergencies - call emergency services immediately",
+      "p4": "Information provided may not be complete or applicable to your specific situation",
+      "p5": "Drug interaction checks are for reference only and may not include all possible interactions"
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "p1": "Your privacy is important to us. Here's how we handle your data:",
+      "p2": "Conversations are processed to provide responses but are not permanently stored",
+      "p3": "Medical profile information is stored locally on your device",
+      "p4": "We do not sell or share your personal information with third parties",
+      "p5": "Analytics data is anonymized and used only to improve the service",
+      "p6": "You can delete all stored data at any time from your profile settings"
+    },
+    "limitations": {
+      "title": "AI Limitations",
+      "p1": "Understanding the limitations of AI-powered medical information:",
+      "p2": "AI responses are generated based on training data and may contain errors",
+      "p3": "The system cannot account for your complete medical history",
+      "p4": "New medical research may not be immediately reflected in responses",
+      "p5": "AI cannot perform physical examinations or diagnostic tests",
+      "p6": "Cultural and regional medical practices may vary"
+    },
+    "sources": {
+      "title": "Data Sources Transparency",
+      "p1": "MAISYS uses information from verified medical sources including:",
+      "p2": "Peer-reviewed medical journals and publications",
+      "p3": "Clinical practice guidelines from trusted associations",
+      "p4": "Drug databases and pharmaceutical references",
+      "p5": "Public health organization guidelines (WHO, CDC, etc.)"
+    },
+    "responsibilities": {
+      "title": "User Responsibilities",
+      "p1": "By using MAISYS, you agree to:",
+      "p2": "Use the service for educational purposes only",
+      "p3": "Not rely solely on AI-generated information for medical decisions",
+      "p4": "Seek professional medical advice for health concerns",
+      "p5": "Report any inaccurate or potentially harmful information",
+      "p6": "Accept that the service is provided \"as is\" without warranties"
+    },
+    "footer": {
+      "tagline": "Medical AI System for Trusted Health Guidance",
+      "rights": "© 2026 MAISYS. All rights reserved.",
+      "poweredBy": "Powered by verified medical sources including peer-reviewed journals and clinical guidelines."
+    }
+  },
+  "navigator": {
+    "badge": "All Screens",
+    "title": "Map & Navigator",
+    "subtitle": "System architect view of all application routes and modules.",
+    "auth": "Authentication Flow",
+    "main": "Core Capabilities",
+    "user": "Account & Settings",
+    "legal": "Compliance & Safety",
+    "descriptions": {
+      "onboarding": "Screens: Welcome, Capabilities, Users, Safety",
+      "login": "Email/phone login with guest option",
+      "signup": "Create new account",
+      "forgot": "Password recovery flow",
+      "verify": "OTP verification",
+      "dashboard": "Feature grid with all modules",
+      "chat": "Chat list with recent/folder chats",
+      "symptom": "Multi-step questionnaire",
+      "drug": "Check medication safety",
+      "lab": "Upload and analyze lab results",
+      "research": "Upload or discover papers",
+      "profile": "Personal and medical information",
+      "settings": "Theme, language, notifications",
+      "terms": "Disclaimer, privacy, AI limitations",
+      "emergency": "Medical emergency detection",
+      "insufficient": "Not enough reliable information"
+    }
+  },
+  "utility": {
+    "emergency": {
+      "title": "Emergency Detection"
+    },
+    "insufficient": {
+      "title": "Insufficient Info"
+    },
+    "notFound": {
+      "title": "Page Not Found",
+      "goHome": "Go to Dashboard"
+    }
+  },
+  "onboarding": {
+    "final": {
+      "title": "Welcome to the Future of Health",
+      "subtitle": "Discover MAISYS",
+      "description": "Your health journey is about to get a lot smarter. MAISYS is here to provide you with personalized, AI-driven medical insights powered by verified global sources. Let's build a healthier future together.",
+      "enterBtn": "Enter Dashboard"
+    }
+  },
+  "tools": {
+    "intros": {
+      "chatbot": {
+        "title": "Medical Chatbot",
+        "description": "Have a health-related question? Ask our AI-powered medical assistant for information from verified clinical sources."
+      },
+      "drugChecker": {
+        "title": "Drug Interaction Checker",
+        "description": "Stay safe by checking potential interactions between medications. This tool helps you identify risks before you take them."
+      },
+      "labExplainer": {
+        "title": "Lab Results Explainer",
+        "description": "Upload or enter your lab results to get a simple, clear explanation of what the numbers mean for your health."
+      },
+      "symptomChecker": {
+        "title": "Symptom Checker",
+        "description": "Describe your symptoms and answer a few questions. We'll help you understand possible causes and next steps."
+      },
+      "researchAssistant": {
+        "title": "Research Assistant",
+        "description": "Analyze medical papers and journals effortlessly. Chat with complex research to get the summaries you need."
+      },
+      "fileUpload": {
+        "title": "Medical File Vault",
+        "description": "Securely upload and store your medical documents and images for quick reference and future analysis."
+      },
+      "gotIt": "I Understand"
+    }
+  }
+}

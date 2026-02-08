@@ -1,0 +1,137 @@
+/* Emergency Page Styles */
+.emergency-container {
+    min-height: 100vh;
+    background: #2A0A0A;
+    /* Dark Red Background */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.emergency-card {
+    background: #420505;
+    border: 2px solid #EF4444;
+    border-radius: 24px;
+    padding: 48px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    color: #FFFFFF;
+    box-shadow: 0 0 50px rgba(239, 68, 68, 0.3);
+    animation: pulse-border 2s infinite;
+}
+
+@keyframes pulse-border {
+    0% {
+        box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 60px rgba(239, 68, 68, 0.6);
+    }
+
+    100% {
+        box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+    }
+}
+
+.emergency-icon {
+    font-size: 64px;
+    margin-bottom: 24px;
+}
+
+.emergency-card h1 {
+    color: #EF4444;
+    font-size: 32px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.emergency-warning {
+    font-size: 18px;
+    color: #FECACA;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.emergency-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.action-row {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 16px 24px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+}
+
+.action-row .emoji {
+    font-size: 32px;
+}
+
+.action-text {
+    flex: 1;
+}
+
+.action-text strong {
+    display: block;
+    font-size: 18px;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+}
+
+.action-text p {
+    color: #FECACA;
+    margin: 0;
+    font-size: 14px;
+}
+
+.btn-call {
+    background: #EF4444;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-call:hover {
+    background: #DC2626;
+}
+
+.btn-locate {
+    background: transparent;
+    color: #EF4444;
+    border: 1px solid #EF4444;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-locate:hover {
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.btn-return {
+    background: transparent;
+    color: #9CA3AF;
+    border: none;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-return:hover {
+    color: #FFFFFF;
+}

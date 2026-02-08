@@ -1,0 +1,1096 @@
+/* ============================================
+   MAISYS MEDICAL AI SYSTEM - MAIN STYLESHEET
+   ============================================ */
+
+/* ============================================
+   1. FONT DECLARATIONS
+   ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Outfit:wght@100..900&display=swap');
+
+/* Import Global Animation System */
+@import url('./utils/animations.css');
+
+/* Fallback for local dev if needed, but Google Fonts is primary now */
+
+
+
+
+/* ============================================
+   2. CSS VARIABLES - DESIGN TOKENS
+   ============================================ */
+
+:root {
+  /* Colors - Primary */
+  --color-primary-navy: #0A1628;
+  --color-primary-navy-light: #1A2F47;
+  --color-primary-cyan: #00D4FF;
+  --color-primary-cyan-dark: #00A8CC;
+
+  /* Colors - Backgrounds */
+  --color-bg-dark: #0A1628;
+  --color-bg-card-dark: #1A2F47;
+  --color-bg-input-dark: #2A3F57;
+  --color-bg-light: #FFFFFF;
+  --color-bg-light-gray: #F5F7FA;
+
+  /* Colors - Text */
+  --color-text-primary-dark: #FFFFFF;
+  --color-text-secondary-dark: #A0AEC0;
+  --color-text-primary-light: #1A2F47;
+  --color-text-secondary-light: #718096;
+
+  /* Colors - Status */
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --color-info: #3B82F6;
+
+  /* Gradients */
+  --gradient-cyan: linear-gradient(135deg, #00D4FF 0%, #FFFFFF 100%);
+  --gradient-dark-cyan: linear-gradient(135deg, #0A1628 0%, #00D4FF 100%);
+  --gradient-hero: linear-gradient(180deg, #00D4FF 0%, rgba(0, 212, 255, 0) 100%);
+
+  /* Typography */
+  --font-primary: 'Outfit', sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', sans-serif;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.2);
+}
+
+/* Dark Mode Variables */
+[data-theme="dark"] {
+  --current-bg: var(--color-bg-dark);
+  --current-card-bg: rgba(26, 47, 71, 0.95);
+  --current-input-bg: var(--color-bg-input-dark);
+  --current-text-primary: var(--color-text-primary-dark);
+  --current-text-secondary: var(--color-text-secondary-dark);
+  --current-border: rgba(255, 255, 255, 0.1);
+  --current-auth-bg: var(--color-bg-dark);
+}
+
+/* Light Mode Variables */
+[data-theme="light"] {
+  --current-bg: var(--color-bg-light);
+  --current-card-bg: rgba(255, 255, 255, 0.95);
+  --current-input-bg: #EAECEF;
+  /* Slightly darker for better contrast */
+  --current-text-primary: #000000;
+  /* Pure black for clarity */
+  --current-text-secondary: #4A5568;
+  --current-border: rgba(0, 0, 0, 0.15);
+  --current-auth-bg: var(--color-bg-light-gray);
+}
+
+/* Fix Logo Visibility in Light Mode */
+[data-theme="light"] .maisys-navbar-logo img,
+[data-theme="light"] .logo-img,
+[data-theme="light"] .auth-logo,
+[data-theme="light"] .footer-logo img,
+[data-theme="light"] .terms-logo img {
+  filter: invert(1) brightness(0);
+  /* Turns white logo to black */
+}
+
+/* Ensure text is bolder/clearer in light mode if needed */
+[data-theme="light"] body {
+  font-weight: 500;
+  /* Slightly bolder base text */
+}
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5 {
+  color: #FFFFFF;
+}
+
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] h4,
+[data-theme="light"] h5 {
+  color: #111111;
+  font-weight: 700;
+}
+
+/* Ensure Terms page titles stay specific brand color if intended, 
+   but for general light mode we want contrast */
+[data-theme="light"] .terms-title {
+  color: var(--color-primary-cyan-dark);
+}
+
+/* ... existing reset styles ... */
+/* NOTE: Lines 99-176 are unchanged but implied context */
+
+/* ============================================
+   4. AUTHENTICATION PAGES
+   ============================================ */
+
+/* Auth Container */
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--current-auth-bg);
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Floating Controls for Auth Pages */
+.auth-floating-controls {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 12px;
+  z-index: 1000;
+}
+
+.floating-control-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: var(--current-card-bg);
+  border: 1px solid var(--current-border);
+  border-radius: var(--radius-md);
+  color: var(--current-text-primary);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.floating-control-btn:hover {
+  background: rgba(0, 212, 255, 0.1);
+  border-color: var(--color-primary-cyan);
+  color: var(--color-primary-cyan);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 212, 255, 0.2);
+}
+
+.floating-control-btn svg {
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .auth-container {
+  background-image: var(--gradient-dark-cyan);
+}
+
+.auth-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  width: 100%;
+  max-width: 1100px;
+  z-index: 10;
+}
+
+/* Auth Card */
+.auth-card {
+  background: var(--current-card-bg);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  max-width: 450px;
+  width: 100%;
+  padding: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+/* Character Section */
+.auth-character-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  max-width: 500px;
+}
+
+.auth-floating-img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.3));
+  animation: auth-floating 5s ease-in-out infinite;
+}
+
+.auth-character-text {
+  margin-top: 30px;
+}
+
+.auth-character-text h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--current-text-primary);
+  margin-bottom: 12px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.auth-character-text p {
+  font-size: 18px;
+  color: var(--current-text-secondary);
+  max-width: 400px;
+}
+
+@keyframes auth-floating {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-30px) rotate(2deg);
+  }
+
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+@media (max-width: 992px) {
+  .auth-layout {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .auth-character-section {
+    display: none;
+    /* Hide on smaller screens to prioritize form or adjust as needed */
+  }
+}
+
+/* ... Logo ... */
+
+/* Titles */
+.auth-title {
+  color: var(--color-primary-cyan);
+  /* Keep brand color or switch? Brand color usually stays */
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+  letter-spacing: -0.5px;
+}
+
+.auth-subtitle {
+  text-align: center;
+  color: var(--current-text-secondary);
+  font-size: 15px;
+  margin-bottom: var(--spacing-xl);
+  font-weight: 400;
+}
+
+/* Form Elements */
+/* ... */
+
+.form-label {
+  display: block;
+  color: var(--current-text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: var(--spacing-sm);
+}
+
+/* ... */
+
+.form-control {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-family: var(--font-primary);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* White background for better visibility */
+  background: rgba(255, 255, 255, 0.95);
+  color: #1a2332;
+  outline: none;
+}
+
+/* Animated Focus State */
+.form-control:focus {
+  border-color: var(--color-primary-cyan);
+  box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.15), 0 0 15px rgba(0, 212, 255, 0.1);
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 1);
+}
+
+
+.form-control::placeholder {
+  color: #64748b;
+  opacity: 0.7;
+}
+
+/* Fix Autofill issues */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px rgba(255, 255, 255, 0.95) inset !important;
+  -webkit-text-fill-color: #1a2332 !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* ... */
+
+/* Main Auth Button */
+.btn-auth {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #00D4FF 0%, #00A8CC 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  /* Bouncy transition */
+  margin-top: var(--spacing-md);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 212, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Button Shine Effect */
+.btn-auth::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: skewX(-25deg);
+  transition: none;
+}
+
+.btn-auth:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(0, 212, 255, 0.4);
+}
+
+.btn-auth:hover::after {
+  animation: shine 0.75s;
+}
+
+@keyframes shine {
+  100% {
+    left: 125%;
+  }
+}
+
+.btn-auth:active {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow: 0 4px 12px rgba(0, 212, 255, 0.3);
+}
+
+.btn-auth:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--current-border);
+}
+
+.auth-divider span {
+  padding: 0 16px;
+  color: var(--current-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.btn-google {
+  width: 100%;
+  padding: 14px 24px;
+  background: var(--current-card-bg);
+  border: 1px solid var(--current-border);
+  border-radius: 12px;
+  color: var(--current-text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: all 0.3s ease;
+}
+
+.btn-google:hover {
+  background: var(--current-surface);
+  border-color: var(--color-primary-cyan);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--current-text-primary);
+  border: 1px solid var(--current-border);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.05);
+  /* Works for dark, might need adjustment for light */
+  border-color: var(--current-text-secondary);
+}
+
+[data-theme="light"] .btn-secondary:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* ... */
+
+/* Checkbox */
+/* ... */
+
+.checkbox-wrapper label {
+  font-size: 14px;
+  color: var(--current-text-secondary);
+  cursor: pointer;
+  margin: 0;
+  user-select: none;
+}
+
+/* Footer (Auth) */
+.auth-footer {
+  text-align: center;
+  margin-top: var(--spacing-xl);
+  color: var(--current-text-secondary);
+  font-size: 15px;
+}
+
+/* Improved Terms Checkbox */
+.terms-checkbox-improved {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 20px 0;
+  cursor: pointer;
+}
+
+.custom-checkbox {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border: 2px solid var(--current-border);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  background: transparent;
+  cursor: pointer;
+}
+
+.custom-checkbox:hover {
+  border-color: var(--color-primary-cyan);
+}
+
+.custom-checkbox.checked {
+  background: var(--color-primary-cyan);
+  border-color: var(--color-primary-cyan);
+}
+
+.custom-checkbox.checked svg {
+  color: #0A1628;
+}
+
+.terms-checkbox-improved label {
+  font-size: 14px;
+  color: var(--current-text-secondary);
+  line-height: 1.5;
+  cursor: pointer;
+  user-select: none;
+}
+
+.terms-checkbox-improved label a {
+  color: var(--color-primary-cyan);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.terms-checkbox-improved label a:hover {
+  text-decoration: underline;
+}
+
+/* Medical Info Notice - Informational Style (Not Warning) */
+.medical-info-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(0, 212, 255, 0.08);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: var(--radius-md);
+  margin: 16px 0;
+}
+
+.medical-info-notice svg {
+  color: var(--color-primary-cyan);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.medical-info-notice span {
+  font-size: 13px;
+  color: var(--current-text-secondary);
+  line-height: 1.5;
+}
+
+[data-theme="light"] .medical-info-notice {
+  background: rgba(0, 168, 204, 0.08);
+  border-color: rgba(0, 168, 204, 0.25);
+}
+
+[data-theme="light"] .medical-info-notice svg {
+  color: var(--color-primary-cyan-dark);
+}
+
+/* Language Selector */
+/* ... */
+
+.language-selector button {
+  background: transparent;
+  border: 1px solid var(--current-border);
+  color: var(--current-text-secondary);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+/* ... */
+
+/* Navigation Header */
+.maisys-navbar {
+  background: var(--current-card-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--current-border);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100 !important;
+  transition: all 0.3s ease;
+  height: 80px;
+  /* Synchronized to 80px */
+}
+
+/* ============================================
+   5. GLOBAL TOOL STYLES
+   ============================================ */
+
+.tool-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 40px;
+  width: 100%;
+  max-width: 1200px;
+  padding: 40px 40px 0;
+  margin: 0 auto;
+}
+
+.tool-header h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #fff 0%, var(--color-primary-cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -1px;
+}
+
+[data-theme="light"] .tool-header h1 {
+  background: linear-gradient(135deg, #1A2F47 0%, var(--color-primary-cyan-dark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header-subtitle {
+  color: var(--current-text-secondary);
+  font-size: 16px;
+  margin-top: 4px;
+  opacity: 0.8;
+}
+
+.back-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--current-border);
+  color: var(--current-text-secondary);
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.back-btn:hover {
+  background: rgba(0, 212, 255, 0.1);
+  border-color: var(--color-primary-cyan);
+  color: var(--color-primary-cyan);
+  transform: translateX(-5px);
+}
+
+[data-theme="light"] .back-btn {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.maisys-navbar-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex: 0 0 auto;
+}
+
+.maisys-divider-vertical {
+  width: 1px;
+  height: 24px;
+  background-color: var(--current-border);
+}
+
+/* ... */
+
+.maisys-navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.maisys-navbar-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-image: url('./assets/images/avatar_bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  /* Ensure text is white */
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.maisys-navbar-menu {
+  display: flex;
+  gap: 32px;
+  list-style: none !important;
+  margin: 0;
+  padding: 0;
+  flex-direction: row;
+  align-items: center;
+}
+
+.maisys-navbar-link {
+  color: var(--current-text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ... */
+
+.btn-logout-nav {
+  background: transparent;
+  color: var(--current-text-secondary);
+  border: 1px solid var(--current-border);
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: var(--font-primary);
+  font-size: 14px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.btn-logout-nav:hover {
+  background: rgba(255, 255, 255, 0.05);
+  /* Dark mode hover */
+  color: var(--current-text-primary);
+  border-color: var(--current-text-secondary);
+}
+
+[data-theme="light"] .btn-logout-nav:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Footer Disclaimer */
+.maisys-footer {
+  background: rgba(245, 158, 11, 0.08);
+  border-top: 1px solid rgba(245, 158, 11, 0.2);
+  padding: 24px 32px;
+  text-align: center;
+  margin-top: auto;
+}
+
+[data-theme="light"] .maisys-footer {
+  background: #F8F9FA;
+  /* Light grey instead of faint orange for better structure */
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.maisys-footer p {
+  color: #F59E0B;
+  font-size: 14px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+[data-theme="light"] .maisys-footer p {
+  color: #4A5568;
+  /* Darker gray for text instead of orange, or keep orange but darker? User said "logos black", implying high contrast. Let's go with dark grey for professionalism or a darker orange. Let's stick to standard dark text for better readability as requested. */
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .maisys-navbar {
+    padding: 12px 16px;
+  }
+
+  .maisys-navbar-brand {
+    gap: 16px;
+  }
+
+  .maisys-navbar-menu {
+    gap: 16px;
+  }
+}
+
+/* ============================================
+   8. ONBOARDING & MEDICAL ANIMATIONS
+   ============================================ */
+
+/* Glowing Title Animation */
+@keyframes glow-pulse {
+  0% {
+    text-shadow: 0 0 5px rgba(0, 212, 255, 0.2);
+  }
+
+  50% {
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.6), 0 0 30px rgba(0, 212, 255, 0.4);
+  }
+
+  100% {
+    text-shadow: 0 0 5px rgba(0, 212, 255, 0.2);
+  }
+}
+
+.glow-title {
+  animation: glow-pulse 2.5s infinite ease-in-out;
+  color: var(--color-primary-cyan) !important;
+  font-weight: 800;
+}
+
+/* Floating Animation for Medical Icons */
+@keyframes float {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(5deg);
+  }
+
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+.float-icon {
+  animation: float 5s infinite ease-in-out;
+}
+
+/* Background Medical Elements */
+.medical-bg-icon {
+  position: absolute;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 0;
+  font-size: 150px;
+  filter: blur(1px);
+}
+
+.medical-icon-1 {
+  top: 10%;
+  left: 5%;
+  transform: rotate(-15deg);
+}
+
+.medical-icon-2 {
+  bottom: 10%;
+  right: 5%;
+  transform: rotate(15deg);
+}
+
+.medical-icon-3 {
+  top: 60%;
+  left: -5%;
+  transform: rotate(10deg);
+}
+
+.medical-icon-4 {
+  bottom: 60%;
+  right: -5%;
+  transform: rotate(-10deg);
+}
+
+/* Onboarding Final Welcome Screen */
+.onboarding-final-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.onboarding-final-content {
+  width: 100%;
+  max-width: 1200px;
+  position: relative;
+}
+
+.onboarding-final-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.onboarding-final-text {
+  color: white;
+}
+
+.welcome-tag {
+  display: inline-block;
+  padding: 8px 16px;
+  background: rgba(0, 212, 255, 0.15);
+  color: var(--color-primary-cyan);
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.onboarding-final-text h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 24px;
+  line-height: 1.2;
+  background: linear-gradient(135deg, #fff 0%, var(--color-primary-cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.onboarding-final-text p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 40px;
+}
+
+.btn-welcome-final {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 36px !important;
+  font-size: 1.1rem !important;
+  background: linear-gradient(135deg, var(--color-primary-cyan) 0%, #00a8cc 100%) !important;
+  box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+}
+
+.btn-welcome-final i {
+  transition: transform 0.3s ease;
+}
+
+.btn-welcome-final:hover i {
+  transform: translateX(5px);
+}
+
+.onboarding-final-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.welcome-doctor-img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  z-index: 2;
+  filter: drop-shadow(0 20px 50px rgba(0, 0, 0, 0.5));
+  animation: final-doctor-float 5s ease-in-out infinite;
+}
+
+.welcome-doctor-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 140%;
+  height: 140%;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.2) 0%, transparent 70%);
+  z-index: 1;
+  pointer-events: none;
+  animation: final-aura-glow 4s infinite ease-in-out;
+}
+
+@keyframes final-doctor-float {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  50% {
+    transform: translateY(-30px) rotate(2deg);
+  }
+}
+
+@keyframes final-aura-glow {
+
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* RTL Support for Final Overlay */
+[dir="rtl"] .onboarding-final-text {
+  text-align: right;
+}
+
+[dir="rtl"] .onboarding-final-text h1 {
+  line-height: 1.4;
+}
+
+[dir="rtl"] .btn-welcome-final i {
+  transform: rotate(180deg);
+}
+
+[dir="rtl"] .btn-welcome-final:hover i {
+  transform: rotate(180deg) translateX(5px);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .onboarding-final-layout {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .onboarding-final-text h1 {
+    font-size: 2.5rem;
+  }
+
+  .onboarding-final-visual {
+    order: -1;
+  }
+
+  .welcome-doctor-img {
+    max-width: 300px;
+  }
+
+  [dir="rtl"] .onboarding-final-text {
+    text-align: center;
+  }
+}

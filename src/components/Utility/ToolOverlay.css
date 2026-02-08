@@ -1,0 +1,223 @@
+.tool-intro-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.tool-intro-container {
+    width: 100%;
+    max-width: 900px;
+}
+
+.tool-intro-content {
+    background: linear-gradient(135deg, rgba(13, 17, 23, 0.98), rgba(20, 24, 30, 0.95));
+    backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    padding: 0;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+    position: relative;
+    overflow: hidden;
+    max-width: 1100px;
+    width: 100%;
+}
+
+.tool-intro-layout {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-height: 540px;
+}
+
+.tool-character-section {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    background: radial-gradient(circle at 70% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+}
+
+.intro-character-img {
+    height: 100%;
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+    object-position: bottom right;
+    filter: drop-shadow(-20px 20px 40px rgba(0, 0, 0, 0.5));
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    z-index: 5;
+    /* Reverting from circular mask to full body */
+    border-radius: 0;
+    mask-image: none;
+    -webkit-mask-image: none;
+    transform: none;
+    scale: 1.15;
+    transform-origin: bottom right;
+}
+
+.intro-character-glow {
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.15) 0%, transparent 70%);
+    z-index: 2;
+    bottom: -30%;
+    right: -30%;
+    pointer-events: none;
+}
+
+.tool-text-section {
+    flex: 1.2;
+    padding: 60px 50px 60px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 10;
+    position: relative;
+}
+
+.intro-badge {
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    color: var(--color-primary-cyan);
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 24px;
+    display: inline-block;
+}
+
+.intro-title {
+    font-size: 3.2rem;
+    line-height: 1.1;
+    font-weight: 850;
+    margin-bottom: 24px;
+    background: linear-gradient(to right, #ffffff, #a0aec0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -1px;
+}
+
+.intro-description {
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 40px;
+    max-width: 500px;
+}
+
+.btn-intro-close {
+    padding: 18px 45px !important;
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+    background: var(--color-primary-cyan) !important;
+    color: #000 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 25px rgba(0, 212, 255, 0.4) !important;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    width: fit-content;
+}
+
+.btn-intro-close:hover {
+    transform: translateY(-5px);
+    background: #fff !important;
+    box-shadow: 0 15px 35px rgba(255, 255, 255, 0.3) !important;
+}
+
+/* RTL Support */
+[dir="rtl"] .tool-intro-layout {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .tool-text-section {
+    text-align: left;
+    padding: 60px 70px 60px 50px;
+}
+
+[dir="rtl"] .intro-character-img {
+    right: auto;
+    left: -20px;
+    transform-origin: bottom left;
+    filter: drop-shadow(20px 20px 40px rgba(0, 0, 0, 0.5));
+}
+
+[dir="rtl"] .intro-character-glow {
+    right: auto;
+    left: -30%;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .tool-intro-layout {
+        flex-direction: column-reverse;
+        /* Character on top for mobile */
+        min-height: auto;
+    }
+
+    .tool-text-section {
+        padding: 40px;
+        text-align: center;
+        align-items: center;
+    }
+
+    .tool-character-section {
+        height: 300px;
+        justify-content: center;
+        background: radial-gradient(circle at 50% 70%, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+    }
+
+    .intro-character-img {
+        position: relative;
+        right: 0;
+        bottom: 0;
+        height: 350px;
+        scale: 1;
+        filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+    }
+
+    .intro-character-glow {
+        bottom: -10%;
+        right: 50%;
+        transform: translateX(50%);
+    }
+
+    .intro-title {
+        font-size: 2.5rem;
+    }
+
+    .intro-description {
+        font-size: 1.1rem;
+        max-width: 100%;
+    }
+
+    .btn-intro-close {
+        padding: 15px 35px !important;
+        font-size: 1.1rem !important;
+    }
+
+    [dir="rtl"] .tool-text-section {
+        text-align: center;
+        padding: 40px;
+    }
+
+    [dir="rtl"] .intro-character-img {
+        left: 0;
+        filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+    }
+}

@@ -1,0 +1,306 @@
+/* Main Container */
+.sc-page-container {
+    min-height: 100vh;
+    background: var(--current-bg);
+    color: var(--current-text-primary);
+    display: flex;
+    flex-direction: column;
+    padding-top: 80px;
+    /* Space for Navbar */
+}
+
+.sc-content-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    /* Reduced top padding as header is separate now */
+}
+
+/* Step Card */
+.sc-step-card {
+    background: var(--current-card-bg);
+    border: 1px solid var(--current-border);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.sc-step-label {
+    color: var(--color-text-secondary-dark);
+    /* Or opacity reduced */
+    font-size: 14px;
+    margin-bottom: 8px;
+    opacity: 0.7;
+}
+
+.sc-step-card h2 {
+    font-size: 24px;
+    margin-bottom: 32px;
+    color: var(--current-text-primary);
+}
+
+/* Progress Bar (Internal) */
+.sc-progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.sc-progress-fill {
+    height: 100%;
+    background: var(--color-primary-cyan);
+    transition: width 0.3s ease;
+}
+
+/* Options Grid */
+.sc-options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.sc-options-grid-wide {
+    display: grid;
+    grid-template-columns: 1fr;
+    /* Or 2 cols depending on look */
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+@media(min-width: 500px) {
+
+    .sc-options-grid,
+    .sc-options-grid-wide {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.sc-option-btn {
+    background: transparent;
+    border: 1px solid var(--current-border);
+    color: var(--current-text-primary);
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.sc-option-btn:hover {
+    border-color: var(--color-primary-cyan);
+    background: rgba(0, 212, 255, 0.05);
+}
+
+.sc-option-btn.selected {
+    background: var(--color-primary-cyan);
+    color: #fff;
+    /* Always white text on selected cyan */
+    border-color: var(--color-primary-cyan);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+}
+
+/* Slider (Step 3) */
+.sc-slider-container {
+    padding: 20px 0;
+    margin-bottom: 32px;
+}
+
+.sc-slider-labels {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: var(--current-text-secondary);
+}
+
+.sc-slider-val {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-primary-cyan);
+}
+
+.sc-range-slider {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    outline: none;
+}
+
+.sc-range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--color-primary-cyan);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+/* Actions */
+.sc-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.sc-btn-next {
+    background: var(--color-primary-cyan);
+    color: white;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 0 auto;
+    /* Center if alone */
+    display: block;
+    min-width: 120px;
+}
+
+.sc-actions .sc-btn-next {
+    margin: 0;
+}
+
+/* Reset if in flex actions */
+
+.sc-btn-next:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #4A5568;
+}
+
+.sc-btn-back {
+    background: transparent;
+    color: var(--current-text-secondary);
+    border: none;
+    /* Text only or light border? Image implies simple text button maybe */
+    padding: 12px 24px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Results */
+.sc-results-container {
+    max-width: 800px;
+    width: 100%;
+}
+
+.sc-results-card {
+    background: var(--current-card-bg);
+    border: 1px solid var(--current-border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.sc-results-card h3 {
+    font-size: 18px;
+    margin-bottom: 16px;
+    color: var(--current-text-primary);
+}
+
+.sc-cause-item {
+    background: rgba(0, 0, 0, 0.1);
+    /* Slightly darker inner bg */
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.sc-cause-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.sc-cause-header h4 {
+    margin: 0;
+    font-size: 16px;
+    color: var(--current-text-primary);
+}
+
+.sc-tag {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.sc-tag.common {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10B981;
+}
+
+.sc-tag.possible {
+    background: rgba(59, 130, 246, 0.2);
+    color: #3B82F6;
+}
+
+.warning-card {
+    border-left: 4px solid #F59E0B;
+}
+
+.next-steps-card {
+    border-left: 4px solid var(--color-primary-cyan);
+}
+
+.sc-btn-restart {
+    background: var(--color-primary-cyan);
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sc-loading {
+    text-align: center;
+}
+
+.sc-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-top: 4px solid var(--color-primary-cyan);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 16px;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Light Mode Overrides */
+[data-theme="light"] .sc-cause-item {
+    background: #F8F9FA;
+}
+
+[data-theme="light"] .sc-option-btn:hover {
+    background: #E6FFFA;
+}

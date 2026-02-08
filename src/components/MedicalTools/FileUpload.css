@@ -1,0 +1,132 @@
+.file-vault-container {
+    min-height: 100vh;
+    background: var(--color-bg-dark);
+}
+
+.vault-content-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 120px 20px 60px;
+}
+
+.vault-header {
+    margin-bottom: 50px;
+}
+
+.vault-header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, #fff 0%, var(--color-primary-cyan) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.vault-header p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.1rem;
+}
+
+.upload-dropzone {
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px dashed rgba(0, 212, 255, 0.3);
+    border-radius: var(--radius-lg);
+    padding: 60px;
+    text-align: center;
+    margin-bottom: 60px;
+    transition: all 0.3s ease;
+}
+
+.upload-dropzone:hover {
+    background: rgba(0, 212, 255, 0.05);
+    border-color: var(--color-primary-cyan);
+}
+
+.dropzone-inner i {
+    font-size: 4rem;
+    color: var(--color-primary-cyan);
+    margin-bottom: 25px;
+    opacity: 0.8;
+}
+
+.dropzone-inner h3 {
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 25px;
+}
+
+.files-list-section h3 {
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.files-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.file-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.file-icon {
+    font-size: 1.5rem;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.file-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.file-name {
+    color: white;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.file-meta {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-file-action {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 1.1rem;
+    transition: color 0.3s;
+}
+
+.btn-file-action:hover {
+    color: var(--color-primary-cyan);
+}
+
+/* RTL Support */
+[dir="rtl"] .vault-header,
+[dir="rtl"] .files-list-section h3 {
+    text-align: right;
+}
+
+[dir="rtl"] .file-card {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .file-info {
+    text-align: right;
+}

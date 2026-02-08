@@ -1,0 +1,431 @@
+/* MAISYS Dashboard Styles */
+
+/* Dashboard Container */
+.maisys-dashboard {
+    min-height: 100vh;
+    background: var(--current-bg);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navigation Header styles moved to App.css */
+
+/* Hero Section */
+.maisys-hero {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(10, 22, 40, 0.5) 100%);
+    padding: 64px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.maisys-hero-character {
+    margin-bottom: 32px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Hero Visual */
+.hero-visual {
+    position: relative;
+    width: 280px;
+    height: 380px;
+    margin: 0 auto 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.hero-running-doctor {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    z-index: 2;
+    filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.4));
+    animation:
+        hero-run-in 2.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+        running-bounce 3s ease-in-out infinite 2.2s;
+    transform-origin: bottom center;
+}
+
+@keyframes hero-run-in {
+    0% {
+        transform: translateX(-150%) scale(0.8) rotate(-10deg);
+        opacity: 0;
+    }
+
+    60% {
+        transform: translateX(10%) scale(1.05) rotate(5deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(0) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes running-bounce {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-15px) scale(1.02);
+    }
+}
+
+.hero-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.25) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 1;
+    animation: glow-pulse 4s infinite ease-in-out;
+}
+
+@keyframes glow-pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+}
+
+.maisys-hero-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--current-text-primary);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.maisys-hero-title .ai-text {
+    color: #00D4FF;
+}
+
+.maisys-hero-subtitle {
+    font-size: 18px;
+    color: var(--current-text-secondary);
+    margin-bottom: 16px;
+}
+
+.maisys-hero-tagline {
+    font-size: 14px;
+    color: var(--current-text-secondary);
+    opacity: 0.8;
+}
+
+/* Tabs */
+.maisys-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    padding: 0 32px;
+    margin-top: 32px;
+    border-bottom: 1px solid var(--current-border);
+}
+
+.maisys-tab {
+    background: transparent;
+    border: none;
+    color: var(--current-text-secondary);
+    padding: 16px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Outfit', sans-serif;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+    top: 1px;
+}
+
+.maisys-tab:hover {
+    color: #00D4FF;
+}
+
+.maisys-tab.active {
+    color: #00D4FF;
+    border-bottom-color: #00D4FF;
+}
+
+/* Content */
+.maisys-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 48px 32px;
+    width: 100%;
+}
+
+/* Tools Grid */
+.maisys-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+}
+
+.maisys-tool-card {
+    background: var(--current-card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--current-border);
+    border-radius: 12px;
+    padding: 32px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.maisys-tool-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 212, 255, 0.3);
+    box-shadow: 0 8px 24px rgba(0, 212, 255, 0.1);
+}
+
+.maisys-tool-icon {
+    width: 56px;
+    height: 56px;
+    background: rgba(0, 212, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 16px;
+}
+
+.maisys-tool-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--current-text-primary);
+    margin-bottom: 8px;
+}
+
+.maisys-tool-description {
+    color: var(--current-text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.maisys-btn-tool {
+    width: 100%;
+    padding: 12px;
+    background: #00D4FF;
+    color: #0A1628;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.maisys-btn-tool:hover {
+    background: #00A8CC;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 212, 255, 0.3);
+}
+
+/* Quick Actions */
+.maisys-section-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--current-text-primary);
+    margin-bottom: 24px;
+}
+
+.maisys-quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 48px;
+}
+
+.maisys-quick-card {
+    background: var(--current-card-bg);
+    border: 1px solid var(--current-border);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.maisys-quick-card:hover {
+    background: var(--current-card-bg);
+    border-color: var(--color-primary-cyan);
+}
+
+.maisys-quick-icon {
+    font-size: 32px;
+    color: var(--color-primary-cyan);
+}
+
+.maisys-quick-content h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--current-text-primary);
+    margin: 0 0 4px 0;
+}
+
+.maisys-quick-content p {
+    font-size: 13px;
+    color: var(--current-text-secondary);
+    margin: 0;
+}
+
+/* Activity List */
+.maisys-activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.maisys-activity-item {
+    background: var(--current-card-bg);
+    border: 1px solid var(--current-border);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.maisys-activity-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.maisys-activity-icon {
+    font-size: 24px;
+    color: var(--color-primary-cyan);
+}
+
+.maisys-activity-content h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--current-text-primary);
+    margin: 0 0 4px 0;
+}
+
+.maisys-activity-content p {
+    font-size: 13px;
+    color: var(--current-text-secondary);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.activity-details {
+    opacity: 0.9;
+}
+
+.activity-time {
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+.maisys-activity-link {
+    color: #00D4FF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.maisys-activity-link:hover {
+    text-decoration: underline;
+}
+
+/* Footer styles moved to App.css */
+
+/* Empty State */
+.maisys-empty {
+    text-align: center;
+    padding: 64px 32px;
+}
+
+.maisys-empty-icon {
+    font-size: 64px;
+    opacity: 0.3;
+    margin-bottom: 24px;
+}
+
+.maisys-empty h3 {
+    font-size: 20px;
+    color: var(--current-text-primary);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.maisys-empty p {
+    font-size: 15px;
+    color: var(--current-text-secondary);
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .maisys-navbar {
+        padding: 12px 16px;
+    }
+
+    .maisys-navbar-brand {
+        gap: 16px;
+    }
+
+    .maisys-navbar-menu {
+        gap: 16px;
+    }
+
+    .maisys-hero {
+        padding: 32px 16px;
+    }
+
+    .maisys-hero-title {
+        font-size: 28px;
+    }
+
+    .maisys-tabs {
+        padding: 0 16px;
+        gap: 8px;
+    }
+
+    .maisys-tab {
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+
+    .maisys-content {
+        padding: 24px 16px;
+    }
+
+    .maisys-tools-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .maisys-quick-actions {
+        grid-template-columns: 1fr;
+    }
+}
